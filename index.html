@@ -2,12 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Happy Birthday, Ramona</title>
 <meta name="claude:search" content="A sparkly, grainy, bright lilac birthday surprise page, with sparkles and moody emojis like crowns, eye-rolls and skulls floating up, for Ramona with a looping Happy Birthday tune. A big shimmering Happy Birthday greeting appears at once, then a congratulations card, then a shaking gift box to tap open. The box bursts into confetti and leads to a little tile game of finding three hearts while dodging bombs, which unlocks a poster announcing an iPad birthday gift arriving in mid-January, like an online shop's open-your-gift game.">
 <meta property="og:title" content="Happy Birthday, Ramona! 🎁">
 <meta property="og:description" content="A little surprise, just for you. Open it!">
-<meta name="theme-color" content="#9b7dff">
+<meta name="theme-color" content="#b39bff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Pacifico&display=swap" rel="stylesheet">
@@ -15,14 +18,15 @@
 :root{color-scheme:light;--pink:#8f72d6;--pink2:#c9b8f0;--lilac:#a996e0;--lilac2:#e4dcf7;--plum:#3a2866;--ink:#3a2866}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;overflow:hidden;font:17px/1.5 Fredoka,system-ui,sans-serif;color:var(--ink);background:#b39bff}
+html{background:#b39bff}
+body{margin:0;overflow:hidden;font:17px/1.5 Fredoka,system-ui,sans-serif;color:var(--ink)}
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none}
 body::before{z-index:-2;inset:-15%;background:radial-gradient(38% 30% at 72% 22%,#6f3dff 0%,transparent 70%),radial-gradient(42% 36% at 18% 62%,#f29cff 0%,transparent 70%),radial-gradient(48% 38% at 82% 82%,#8a5cff 0%,transparent 72%),radial-gradient(40% 34% at 22% 14%,#8fa8ff 0%,transparent 70%),radial-gradient(30% 26% at 55% 52%,#e3d2ff 0%,transparent 70%),radial-gradient(36% 30% at 40% 96%,#b58cff 0%,transparent 70%),#b39bff;animation:drift 22s ease-in-out infinite alternate}
 body::after{z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.3;mix-blend-mode:overlay}
 @keyframes drift{50%{transform:translate(4%,-3%) rotate(6deg) scale(1.08)}to{transform:translate(-4%,3%) rotate(-5deg) scale(1.04)}}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #fx{z-index:30}
-.stage{position:fixed;inset:0;display:grid;place-items:center;padding:24px 16px;text-align:center;
+.stage{position:fixed;inset:0;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));text-align:center;
   opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;z-index:10}
 .stage.on{opacity:1;visibility:visible}
 button{font:inherit;cursor:pointer;border:0}
@@ -445,8 +449,10 @@ function startSong(){
   }catch(e){}}
 const snd=$('#snd');
 let begun=0;
-function begin(){if(begun)return;begun=performance.now();startSong();snd.classList.remove('off');snd.setAttribute('aria-label','Turn music off')}
-addEventListener('pointerdown',begin);addEventListener('keydown',begin);
+// a real full screen where the phone allows it (Android, iPad); iPhone keeps its bars, tinted to the page
+function full(){try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!document.fullscreenElement&&!document.webkitFullscreenElement&&matchMedia('(pointer:coarse)').matches){const r=f.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
+function begin(){if(begun)return;begun=performance.now();full();startSong();snd.classList.remove('off');snd.setAttribute('aria-label','Turn music off')}
+addEventListener('pointerup',begin);addEventListener('touchend',begin);addEventListener('keydown',begin);
 snd.addEventListener('click',()=>{if(performance.now()-begun<700)return;muted=!muted;snd.classList.toggle('off',muted);snd.setAttribute('aria-label',muted?'Turn music on':'Turn music off');
   if(bus)bus.gain.setTargetAtTime(muted?0:1,ac.currentTime,.05)});
 document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
