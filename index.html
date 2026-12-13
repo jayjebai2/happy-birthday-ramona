@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Happy Birthday, Ramona</title>
-<meta name="claude:search" content="A sparkly, grainy, bright lilac birthday surprise page, with sparkles and moody emojis like crowns, eye-rolls and skulls floating up, for Ramona with a looping Happy Birthday tune. A big shimmering Happy Birthday greeting appears at once, then a congratulations card, then a shaking gift box to tap open. The box bursts into confetti and reveals a poster announcing an iPad birthday gift arriving in mid-January, like an online shop's open-your-gift game.">
+<meta name="claude:search" content="A sparkly, grainy, bright lilac birthday surprise page, with sparkles and moody emojis like crowns, eye-rolls and skulls floating up, for Ramona with a looping Happy Birthday tune. A big shimmering Happy Birthday greeting appears at once, then a congratulations card, then a shaking gift box to tap open. The box bursts into confetti and leads to a little tile game of finding three hearts while dodging bombs, which unlocks a poster announcing an iPad birthday gift arriving in mid-January, like an online shop's open-your-gift game.">
 <meta property="og:title" content="Happy Birthday, Ramona! 🎁">
 <meta property="og:description" content="A little surprise, just for you. Open it!">
 <meta name="theme-color" content="#9b7dff">
@@ -70,8 +70,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 
 /* 2 — gift */
 #giftStage .wrap{position:relative;display:grid;place-items:center;gap:28px}
-#giftStage h2{margin:0;font-size:clamp(36px,9vw,60px);line-height:1.05;color:#fff;letter-spacing:.01em;text-shadow:0 3px 0 #4a2c99,0 -3px 0 #4a2c99,3px 0 0 #4a2c99,-3px 0 0 #4a2c99,2px 2px 0 #4a2c99,-2px 2px 0 #4a2c99,2px -2px 0 #4a2c99,-2px -2px 0 #4a2c99,0 6px 0 #4a2c99,0 0 24px rgba(255,255,255,.7)}
-#giftStage h2 span{text-shadow:none;display:inline-block;font-size:1.15em;margin-left:.1em;animation:bob 2.4s ease-in-out infinite}
+#giftStage h2,#game h2{margin:0;font-size:clamp(36px,9vw,60px);line-height:1.05;color:#fff;letter-spacing:.01em;text-shadow:0 3px 0 #4a2c99,0 -3px 0 #4a2c99,3px 0 0 #4a2c99,-3px 0 0 #4a2c99,2px 2px 0 #4a2c99,-2px 2px 0 #4a2c99,2px -2px 0 #4a2c99,-2px -2px 0 #4a2c99,0 6px 0 #4a2c99,0 0 24px rgba(255,255,255,.7)}
+#giftStage h2 span,#game h2 span{text-shadow:none;display:inline-block;font-size:1.15em;margin-left:.1em;animation:bob 2.4s ease-in-out infinite}
 .rays{position:absolute;left:50%;top:56%;width:min(150vw,900px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
   background:repeating-conic-gradient(rgba(255,255,255,.34) 0 9deg,transparent 9deg 22deg);
   -webkit-mask:radial-gradient(closest-side,#000 15%,transparent 70%);mask:radial-gradient(closest-side,#000 15%,transparent 70%);
@@ -145,6 +145,28 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 #snd{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:40;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
   color:var(--ink);background:rgba(255,255,255,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 #snd.on{display:grid}#snd svg{width:22px;height:22px}#snd .x,#snd.off .w{display:none}#snd.off .x{display:inline}
+
+/* the hearts game */
+#game h2{margin:0}
+#game .gw{display:grid;justify-items:center;gap:14px;width:min(400px,100%)}
+#game .sub{margin:0;font-size:clamp(16px,4.4vw,19px);font-weight:600;color:var(--ink);line-height:1.35;text-shadow:0 0 12px rgba(255,255,255,.85)}
+.hearts{display:flex;gap:10px;font-size:34px;line-height:1}
+.hearts i{font-style:normal;filter:grayscale(1) opacity(.45);transition:filter .3s,transform .3s}
+.hearts i.on{filter:none;animation:pop .5s cubic-bezier(.2,1.8,.4,1)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.6vw,12px);width:min(360px,90vw);padding:12px;border-radius:26px;
+  background:rgba(255,255,255,.3);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 18px 40px rgba(60,30,140,.25)}
+.tile{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font-size:clamp(26px,8vw,36px);line-height:1;color:#8a6fd6;padding:0;
+  background:linear-gradient(145deg,#fff,#e4d8ff);box-shadow:0 5px 0 #8a6fd6,0 9px 16px rgba(60,30,140,.28);transition:transform .12s,box-shadow .12s}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6fd6,0 4px 8px rgba(60,30,140,.25)}
+.tile.open{transform:translateY(4px);box-shadow:0 1px 0 #8a6fd6;animation:flip .35s ease-out;cursor:default}
+.tile.h{background:linear-gradient(145deg,#ffe0f3,#ffb3e0)}
+.tile.b{background:linear-gradient(145deg,#5a3f99,#2f1f5c)}
+.tile.e{background:#f4f0ff}
+.tile.late{opacity:.55}
+@keyframes flip{0%{rotate:y 0deg}50%{rotate:y 90deg}100%{rotate:y 0deg}}
+.msg{margin:0;min-height:1.4em;font-size:19px;font-weight:700;color:var(--ink);text-shadow:0 0 12px rgba(255,255,255,.9)}
+.gw.shake{animation:boom .5s}
+@keyframes boom{10%,50%,90%{translate:-10px 0}30%,70%{translate:10px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important}
   .ch{animation-delay:0s!important}}
 </style>
@@ -181,6 +203,16 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
       <span class="lid"><span class="bow"><i></i><i></i><b></b></span></span>
     </button>
     <div class="hint" id="hint">Tap the gift to open it</div>
+  </div>
+</section>
+
+<section id="game" class="stage">
+  <div class="gw" id="gw">
+    <h2>Your gift is… <span>🔒</span></h2>
+    <p class="sub">Locked! Find <b>3 hearts</b> to unlock it.<br>Careful, some tiles hide a bomb 💣</p>
+    <div class="hearts" id="hearts" aria-label="Hearts found"></div>
+    <div class="grid" id="grid"></div>
+    <p class="msg" id="msg" aria-live="polite"></p>
   </div>
 </section>
 
@@ -226,8 +258,8 @@ const tw=Array.from({length:Math.round(Math.min(140,W*H/9000))},()=>({x:Math.ran
 // confetti + sparkle bursts
 const parts=[];
 const COLS=['#fff','#fff','#e9e2fb','#c4b4ee','#9a84de','#6d52c2','#4b3594','#f3c9e6','#cfd0e6'];
-function burst(x,y,count,power,kind){
-  play(t=>SFX.popper(t+R()*.06,count>=100));
+function burst(x,y,count,power,kind,quiet){
+  if(!quiet)play(t=>SFX.popper(t+R()*.06,count>=100));
   for(let i=0;i<count;i++){const a=Math.random()*6.283,v=power*(.35+Math.random()*.75);
     parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-power*.35,g:.18+Math.random()*.1,life:1,decay:.006+Math.random()*.008,
       w:6+Math.random()*8,h:4+Math.random()*6,rot:Math.random()*6,vr:(Math.random()-.5)*.4,c:COLS[Math.random()*COLS.length|0],
@@ -304,6 +336,7 @@ const SFX={
     [[67,0,.13],[67,.15,.13],[67,.3,.13]].forEach(([m,s,d])=>br(m,t+s,d,.09));
     [60,64,67,72].forEach(m=>br(m,t+.46,1.5,.06));br(76,t+.46,1.5,.05)},
   applause(t,d){for(let i=0;i<260;i++){const k=R()*d,v=(.06+R()*.1)*(k>d*.6?1-(k-d*.6)/(d*.4):1);if(v>.004)nz(t+k,.05,'bandpass',900+R()*1800,0,v,1.4)}},
+  boom(t){nz(t,.9,'lowpass',2500,120,1,.7);tone('sine',120,30,t,.7,1);nz(t,.12,'highpass',1500,0,.6)},
   rattle(t){for(let i=0;i<7;i++){nz(t+i*.07,.05,'bandpass',1800+R()*900,0,.22,3);tone('sine',2600+R()*800,0,t+i*.07,.12,.035)}}
 };
 function play(fn){try{if(!ac)return;ensure();fn(ac.currentTime+.02)}catch(e){}}
@@ -329,16 +362,49 @@ $('#toGift').addEventListener('click',()=>{
   $('#pop').classList.remove('on');show('giftStage');
 });
 
+
+// the hearts game: find 3 hearts, dodge the bombs (it gets kinder after each boom)
+const NEED=3;let cells=[],got=0,fails=0,first=true,busy=false;
+const FACE={h:'💖',b:'💣',e:'✨'};
+const grid=$('#grid'),msg=$('#msg');
+function deal(){
+  const bombs=Math.max(1,4-fails);cells=Array(16).fill('e');
+  const idx=[...cells.keys()].sort(()=>R()-.5);idx.slice(0,5).forEach(i=>cells[i]='h');idx.slice(5,5+bombs).forEach(i=>cells[i]='b');
+  got=0;first=true;busy=false;msg.textContent=fails?'Try again, you can do it!':'';
+  $('#hearts').innerHTML=Array.from({length:NEED},()=>'<i>💖</i>').join('');
+  grid.innerHTML=cells.map((_,i)=>`<button class="tile" data-i="${i}" aria-label="Tile ${i+1}">✦</button>`).join('')}
+function reveal(b,late){const k=cells[b.dataset.i];b.textContent=FACE[k];b.classList.add('open',k);if(late)b.classList.add('late');b.disabled=true}
+function revealAll(){grid.querySelectorAll('.tile:not(.open)').forEach(b=>reveal(b,true))}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.tile');if(!b||busy||b.disabled)return;
+  let i=+b.dataset.i;
+  if(first&&cells[i]==='b'){const j=cells.findIndex(c=>c==='e');cells[j]='b';cells[i]='e'} // never a bomb on the first tap
+  first=false;reveal(b);
+  const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  if(cells[i]==='h'){
+    $('#hearts').children[got].classList.add('on');got++;
+    play(t=>{SFX.sparkle(t,6);tone('triangle',1047+got*200,0,t,.5,.16)});burst(x,y,40,6,'s',true);
+    if(got===NEED){busy=true;msg.textContent='Unlocked! 🎉';later(revealAll,350);later(win,1100)}
+    else msg.textContent=['','One heart! 💖','Two hearts! One more…'][got];
+  }else if(cells[i]==='b'){
+    busy=true;fails++;play(t=>SFX.boom(t));burst(x,y,70,9,'c',true);
+    $('#gw').classList.remove('shake');void $('#gw').offsetWidth;$('#gw').classList.add('shake');
+    msg.textContent='Boom! 💥 The hearts flew away…';later(revealAll,300);later(deal,1900);
+  }else play(t=>{tone('sine',660+R()*200,0,t,.18,.12);nz(t,.06,'highpass',5000,0,.08)});
+});
+function win(){
+  duck();rain(4500);play(t=>{SFX.applause(t,3.5);SFX.fanfare(t+.3)});
+  burst(W*.15,H*.85,90,14);burst(W*.85,H*.85,90,14);burst(W/2,H*.4,150,14);
+  later(()=>show('prize'),900);later(()=>burst(W/2,H*.3,120,12),1500)}
+
 $('#gift').addEventListener('click',()=>{
   const g=$('#gift');if(g.disabled)return;g.disabled=true;
   g.classList.add('open');$('#hint').style.visibility='hidden';
   duck();play(t=>{SFX.whoosh(t,.35);SFX.sparkle(t+.2,12)});chime([523,659,784,1047,1319],.09);
   const r=g.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.4;
   later(()=>{burst(x,y,180,15);burst(x,y,60,10,'s')},250);
-  later(()=>{burst(W*.15,H*.85,90,14);burst(W*.85,H*.85,90,14);rain(4500);play(t=>SFX.applause(t,3.5))},700);
-  later(()=>play(t=>SFX.fanfare(t)),1150);
-  later(()=>show('prize'),1300);
-  later(()=>burst(W/2,H*.3,120,12),1900);
+  later(()=>{burst(W*.15,H*.85,90,14);burst(W*.85,H*.85,90,14)},700);
+  later(()=>{fails=0;deal();show('game');play(t=>SFX.rattle(t))},1500);
 });
 
 
