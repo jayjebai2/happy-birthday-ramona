@@ -236,7 +236,7 @@ let rainUntil=0;
 function rain(ms){rainUntil=performance.now()+ms;play(t=>SFX.crackle(t,ms/1000,Math.round(ms/25)))}
 
 // moody emojis drifting up with the stars
-const EMO=['👑','👑','💅','🤒','🤢','😤','🙄','😒','😈','💀','🥀','🖤','😏','🫠','😮‍💨','🙃','🎉','🎂','🪩'];
+const EMO=['👑','👑','💅','🤒','😤','🙄','😒','😈','💀','🥀','🖤','😏','🫠','😮‍💨','🙃','🎉','🎂','🪩'];
 const EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 const newEmo=(y)=>({e:EMO[Math.random()*EMO.length|0],x:Math.random(),y:y??1.08,z:24+Math.random()*26,v:.0006+Math.random()*.0009,
   p:Math.random()*6.28,sw:.01+Math.random()*.02,r:(Math.random()-.5)*.5});
