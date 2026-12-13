@@ -354,7 +354,7 @@ function start(){
   // replay the letters
   document.querySelectorAll('.ch').forEach(c=>{c.style.animation='none';c.offsetWidth;c.style.animation=''});
   later(()=>{burst(W/2,H*.45,120,11,'s');burst(W*.25,H*.4,50,8);burst(W*.75,H*.4,50,8);play(t=>SFX.applause(t+.1,3))},1300);
-  later(()=>$('#pop').classList.add('on'),6500);
+  later(()=>$('#pop').classList.add('on'),7500);
 }
 
 $('#toGift').addEventListener('click',()=>{
