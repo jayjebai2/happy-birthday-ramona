@@ -307,7 +307,11 @@ requestAnimationFrame(loop);
 
 // sound: one output for music and effects (the speaker button mutes both)
 let ac,bus,noise,muted=false;
-function ensure(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+function ensure(){
+  // iPhone: play through the speaker even with the silent switch on
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();ac.onstatechange=()=>{if(ac.state!=='running'&&!document.hidden)ac.resume().catch(()=>{})}}
+  if(ac.state!=='running')ac.resume().catch(()=>{});
   if(!bus){bus=ac.createGain();bus.gain.value=muted?0:1;const comp=ac.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=6;
     bus.connect(comp).connect(ac.destination);
     noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
@@ -451,11 +455,17 @@ const snd=$('#snd');
 let begun=0;
 // a real full screen where the phone allows it (Android, iPad); iPhone keeps its bars, tinted to the page
 function full(){try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!document.fullscreenElement&&!document.webkitFullscreenElement&&matchMedia('(pointer:coarse)').matches){const r=f.call(d,{navigationUI:'hide'});if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
-function begin(){if(begun)return;begun=performance.now();full();startSong();snd.classList.remove('off');snd.setAttribute('aria-label','Turn music off')}
-addEventListener('pointerup',begin);addEventListener('touchend',begin);addEventListener('keydown',begin);
+// a silent looping track keeps iPhones (older ones too) in 'playback' mode, so the silent switch doesn't mute the song
+let hush;
+function silentTrack(){if(hush)return;try{const n=8000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  hush=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));hush.loop=true;hush.setAttribute('playsinline','');const r=hush.play();if(r&&r.catch)r.catch(()=>{hush=null})}catch(e){hush=null}}
+function unlock(){try{const b=ac.createBuffer(1,1,22050),src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start(0)}catch(e){}}
+function begin(){silentTrack();if(begun){if(ac&&ac.state!=='running')ac.resume().catch(()=>{});return}begun=performance.now();full();startSong();unlock();snd.classList.remove('off');snd.setAttribute('aria-label','Turn music off')}
+addEventListener('pointerup',begin);addEventListener('touchend',begin);addEventListener('click',begin);addEventListener('keydown',begin);
 snd.addEventListener('click',()=>{if(performance.now()-begun<700)return;muted=!muted;snd.classList.toggle('off',muted);snd.setAttribute('aria-label',muted?'Turn music on':'Turn music off');
   if(bus)bus.gain.setTargetAtTime(muted?0:1,ac.currentTime,.05)});
-document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():ac.resume()});
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){ac.suspend();hush&&hush.pause()}else{ac.resume().catch(()=>{});hush&&hush.play().catch(()=>{})}});
 
 
 $('#again').addEventListener('click',()=>{duck();play(t=>{SFX.horn(t);SFX.popper(t+.15,true)});start()});
