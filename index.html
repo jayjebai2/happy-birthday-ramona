@@ -364,12 +364,12 @@ $('#toGift').addEventListener('click',()=>{
 
 
 // the hearts game: find 3 hearts, dodge the bombs (it gets kinder after each boom)
-const NEED=3;let cells=[],got=0,fails=0,first=true,busy=false;
+const NEED=3,HEARTS=5;let cells=[],got=0,fails=0,first=true,busy=false;
 const FACE={h:'💖',b:'💣',e:'✨'};
 const grid=$('#grid'),msg=$('#msg');
 function deal(){
-  const bombs=Math.max(1,4-fails);cells=Array(16).fill('e');
-  const idx=[...cells.keys()].sort(()=>R()-.5);idx.slice(0,5).forEach(i=>cells[i]='h');idx.slice(5,5+bombs).forEach(i=>cells[i]='b');
+  const bombs=Math.max(2,5-fails);cells=Array(16).fill('e');
+  const idx=[...cells.keys()].sort(()=>R()-.5);idx.slice(0,HEARTS).forEach(i=>cells[i]='h');idx.slice(HEARTS,HEARTS+bombs).forEach(i=>cells[i]='b');
   got=0;first=true;busy=false;msg.textContent=fails?'Try again, you can do it!':'';
   $('#hearts').innerHTML=Array.from({length:NEED},()=>'<i>💖</i>').join('');
   grid.innerHTML=cells.map((_,i)=>`<button class="tile" data-i="${i}" aria-label="Tile ${i+1}">✦</button>`).join('')}
